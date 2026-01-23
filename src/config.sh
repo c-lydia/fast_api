@@ -12,9 +12,6 @@ pip install context
 SERVICE_NAME=fast_api
 WORKING_DIR=/media/lydia-chheng/0EF23A80F23A6BD9/tp_os/fast_api/src
 
-SERVICE_NAME=fast_api
-WORKING_DIR=/media/lydia-chheng/0EF23A80F23A6BD9/tp_os/fast_api/src
-
 cat <<EOF | sudo tee /etc/systemd/system/${SERVICE_NAME}.service > /dev/null
 [Unit]
 Description=${SERVICE_NAME} service
@@ -30,7 +27,6 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 EOF
-
 
 systemctl daemon-reexec
 systemctl daemon-reload

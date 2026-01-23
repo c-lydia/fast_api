@@ -1,27 +1,63 @@
-from typing import Union
+from typing import Optional, Dict
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
-from fastapi import FastAPI
-from pydantic import BaseModel
-
-app = FastAPI()
-
-
+app = FastAPI(title = "FastAPI")
 class Item(BaseModel):
     name: str
-    price: float
-    is_offer: Union[bool, None] = None
+    price: float = Field(..., gt = 0)
+    is_offer: Optional[bool] = False
 
+class ItemUpdate(BaseModel):
+    name: Optional[str] = None
+    price: Optional[float] = Field(None, gt = 0)
+    is_offer: Optional[bool] = None
+
+items_db: Dict[int, Item] = {}
+item_id_counter = 1
 
 @app.get("/")
-def read_root():
-    return {"Hello": "World"}
+async def root():
+    return {"status": "API running 🚀"}
 
+@app.post("/items", response_model=Item)
+async def create_item(item: Item):
+    global item_id_counter
+    item_id = item_id_counter
+    items_db[item_id] = item
+    item_id_counter += 1
+    return {
+        "item_id": item_id,
+        "item": item
+    }
 
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: Union[str, None] = None):
-    return {"item_id": item_id, "q": q}
+@app.get("/items")
+async def get_items():
+    return items_db
 
+@app.get("/items/{item_id}", response_model=Item)
+async def get_item(item_id: int):
+    if item_id not in items_db:
+        raise HTTPException(status_code=404, detail="Item not found")
+    return items_db[item_id]
 
-@app.put("/items/{item_id}")
-def update_item(item_id: int, item: Item):
-    return {"item_name": item.name, "item_id": item_id}
+@app.put("/items/{item_id}", response_model=Item)
+async def update_item(item_id: int, item: ItemUpdate):
+    if item_id not in items_db:
+        raise HTTPException(status_code=404, detail="Item not found")
+
+    stored_item = items_db[item_id]
+
+    updated_data = item.model_dump(exclude_unset=True)
+    updated_item = stored_item.model_copy(update=updated_data)
+
+    items_db[item_id] = updated_item
+    return updated_item
+
+@app.delete("/items/{item_id}")
+async def delete_item(item_id: int):
+    if item_id not in items_db:
+        raise HTTPException(status_code=404, detail="Item not found")
+
+    del items_db[item_id]
+    return {"deleted": item_id}
