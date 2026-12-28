@@ -2,7 +2,20 @@
 
 ## Project overview
 
-This project is objected to simulate API server for website. In this project, we will be using FastAPI. It's an API based on OpenAPI written in Python and showing the UI and Swagger UI. FastAPI is developed to ensure fast and easy-to-code API.
+This Python service demonstrates FastAPI endpoints and interactive OpenAPI documentation.
+
+## Local development
+
+From the repository root, use a Python 3 environment with venv installed.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --app-dir src --reload
+```
+
+Open [Swagger UI](http://127.0.0.1:8000/docs) to try the endpoints. The local development server runs without installing a system service.
 
 ---
 
@@ -14,12 +27,13 @@ This project is objected to simulate API server for website. In this project, we
 
 ---
 
-## How to operate
+## Optional service setup
 
 1. Extract the files from the provided zip file or clone from GitHub
 2. Add execution permission to the script `config.sh`
 
 ``` bash
+cd src
 chmod +x config.sh
 ```
 
@@ -31,13 +45,13 @@ chmod +x config.sh
 
 4. To access the web, click on the link in the terminal
 5. To see the UI, add `docs` at the end of the link
-6. To access from another machine, get the server's IP adress (must be on the same LAN), then input `http://{ip}:{port}/docs`
+6. To access from another machine, get the server's IP address (must be on the same LAN), then input `http://{ip}:{port}/docs`
 
 ---
 
 ## Note for project demo in class
 
-1. Before opening your virtual box machine, got to setting, Network, Adapter 1 (the tab), then in the Attached to field, click on the drop down menu. Choose Bridged Adapter.
+1. Before opening your virtual box machine, go to settings, Network, Adapter 1 (the tab), then in the Attached to field, click on the drop down menu. Choose Bridged Adapter.
 2. Now, run your machine
 3. Open terminal, make sure it's connected to LAN (your WiFi), check for your VM IP address
 
@@ -76,6 +90,7 @@ pwd
 15. Save the file, then go to terminal, now, run the code
 
 ``` bash
+cd src
 chmod +x config.sh
 ./config.sh
 ```

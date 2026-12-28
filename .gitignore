@@ -30,3 +30,6 @@ env/
 __pycache__/
 *.pyc
 *.pyo
+
+# Local files and generated output
+*.py[cod]
